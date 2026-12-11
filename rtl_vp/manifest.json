@@ -1,0 +1,7 @@
+{
+  "format": "IEEE 1735-2014 V2",
+  "tool": "Vivado 2024.2",
+  "permissions": "simulation with internal signal visibility; synthesis, netlist export and bitstream generation disabled",
+  "debug_interface": "FIACCEL_SIM_DEBUG: encoder coordinates, flow, valid/ready, command cycles and state; encrypted internal scopes remain hidden in XSim",
+  "module_count": 30
+}

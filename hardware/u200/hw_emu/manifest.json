@@ -1,0 +1,19 @@
+{
+  "format": "fiaccel-u200-hw-emu-v1",
+  "file": "FIACCEL.xclbin",
+  "bytes": 36916769,
+  "support_files": [
+    "emconfig.json",
+    "xrt.ini"
+  ],
+  "target": "hw_emu",
+  "toolchain": "Vitis / Vivado 2024.2",
+  "platform": "xilinx_u200_gen3x16_xdma_2_202110_1",
+  "kernel_clock_mhz": 300,
+  "validation": {
+    "result": "PASS",
+    "scope": "Configuration/control/m00 AXI smoke in a clean relocated execution directory",
+    "kernel_command_cycles": 27
+  },
+  "packaging": "Compiled simulator runtime; intermediate source/object files and compilation logs removed"
+}

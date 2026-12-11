@@ -1,0 +1,12 @@
+{
+  "format": "fiaccel-u200-image-v1",
+  "file": "FIACCEL.xclbin",
+  "bytes": 60537107,
+  "board": "AMD Alveo U200",
+  "platform": "xilinx_u200_gen3x16_xdma_2_202110_1",
+  "kernel": "FIACCEL:{FIACCEL_1}",
+  "kernel_clock_mhz": 300,
+  "toolchain": "Vivado / Vitis 2024.2",
+  "validation": "Physical U200 at 300.0 MHz: Full-HD trained-model exact 37,324,800-byte match and 1920x1080 90 -> 180 fps video (180 -> 360 frames, 99.1 pairs/s, 199.4 out fps, 0 over-budget frames); see ../validation.json",
+  "purpose": "Prebuilt device image for XRT host execution"
+}
