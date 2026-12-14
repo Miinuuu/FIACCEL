@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11",
+  "board": "AMD Alveo U200",
+  "toolchain": "Vivado / Vitis 2024.2",
+  "platform": "xilinx_u200_gen3x16_xdma_2_202110_1",
+  "implemented_clock_mhz": 300.0,
+  "runtime_resolution": {
+    "axi_lite_registers": {
+      "frame_width": "0x48",
+      "frame_height": "0x4c"
+    },
+    "supported_range": "width 16..1920 (multiple of 8), height 8..1080 (multiple of 8)"
+  },
+  "functional_check": {
+    "result": "PASS",
+    "width": 1920,
+    "height": 1080,
+    "input_frames": 3,
+    "output_frames": 6,
+    "comparison": {
+      "exact": true,
+      "actual_bytes": 37324800,
+      "expected_bytes": 37324800,
+      "differing_rgb_bytes": 0,
+      "max_rgb_error": 0,
+      "first_difference_byte": null
+    },
+    "golden_2frame_pixels_checked": 4147200,
+    "golden_nonzero_mask_pixels": 2073579,
+    "selective_transfer": "Persistent per-vector representatives; compare upper three bits across all 32 channels"
+  },
+  "video": {
+    "result": "PASS",
+    "width": 1920,
+    "height": 1080,
+    "input_fps": "90",
+    "output_fps": "180",
+    "input_frames": 180,
+    "output_frames": 360,
+    "interpolated_frames": 179,
+    "max_kernel_cycles": 2964338,
+    "over_budget_frames": 0,
+    "stream_seconds": 1.80559,
+    "measured_interpolated_fps": 99.1365,
+    "measured_output_fps": 199.381,
+    "last_frame": "repeated once to preserve duration"
+  },
+  "build": {
+    "result": "PASS",
+    "requested_clock_mhz": 300,
+    "implemented_clock_mhz": 300.0,
+    "frequency_reduction": false
+  },
+  "host_pipeline": {
+    "result": "PASS",
+    "input_device_buffers": 3,
+    "output_device_buffers": 2,
+    "ordered_kernel_commands": true,
+    "reference_rgb_bytes": 37324800,
+    "reference_match": true,
+    "single_frame_eof": "PASS",
+    "truncated_input_drain": "PASS"
+  }
+}

@@ -1,0 +1,85 @@
+# Option 2 (A + B + C) 4x H100 Hardware-QAT training:
+#   A: Pixel-fixed-scale flow mode (pixel_flow_scale = 255 -> resolution invariance)
+#   B: Integer LUT streaming RMSNorm at enc2 (32ch, pre-FMR) and shrink (64ch)
+#   C: Per-channel signed INT16 bias across all 12 layers (435 parameters)
+defaults:
+  - train_config_h200_hwqat
+  - _self_
+
+ngpu: 4
+num_workers_per_task: 16
+
+flow_estimation:
+  initial_state: ${oc.env:FIACCEL_TRAIN_ROOT,outputs}/hw_qat_v2_abc_init/initial_state.pt
+  use_rmsnorm: true
+  use_bias: true
+  norm_init_gamma: 64.0
+
+model:
+  _target_: model.hardware_qat.HardwarePipeline
+  pixel_flow_scale: 255
+
+optim:
+  _target_: torch.optim.AdamW
+  lr: ${training_loop.learning_rate}
+  weight_decay: 1e-4
+  fused: true
+
+scheduler:
+  _target_: training.utils.schedulers.LinearRampCosineLR
+  ramp_len: 850
+  T_max: ${trainer.max_steps}
+  eta_min: 2e-6
+
+training_loop:
+  train_batch_size: 32
+  val_batch_size: 64
+  learning_rate: 8e-5
+  lr_annealing_frequency: 1
+  metrics_every_n_steps: 100
+  laploss_weight: 0.12
+  ternary_weight: 0.08
+  symmetry_weight: 0.10
+  ema_decay: 0.999
+  ema_eval: true
+  fmr_noise_prob: 0.25
+
+datamodule:
+  data_dir: ${oc.env:FIACCEL_VIMEO_DIR,datasets/vimeo_triplet}
+  persistent_workers: true
+  prefetch_factor: 4
+  drop_last: true
+  augment_generalize: true
+  crop_scale: [0.5, 1.0]
+  temporal_reverse_p: 0.5
+  vertical_flip_p: 0.5
+  channel_permute_p: 0.5
+  photometric_p: 0.8
+  brightness_jitter: 0.25
+  contrast_jitter: 0.25
+  gamma_jitter: 0.2
+  noise_p: 0.3
+  noise_std_range: [0.002, 0.015]
+  static_frame_p: 0.05
+  x4k_dir: ${oc.env:FIACCEL_X4K_DIR,datasets/X4K1000FPS}
+  x4k_samples_per_epoch: 22000
+  x4k_strides: [4, 8, 12, 16, 24, 32]
+  x4k_crop_scale: [0.20, 1.0]
+  # Strictly held-out unseen X4K scenes for unbiased OOD evaluation.
+  x4k_holdout_scenes: ["006", "008", "009", "010", "013", "014", "016", "018", "020", "021", "022", "029"]
+
+trainer:
+  max_epochs: 30
+  max_steps: 17160
+  strategy:
+    _target_: pytorch_lightning.strategies.DDPStrategy
+    find_unused_parameters: false
+    gradient_as_bucket_view: true
+    static_graph: true
+
+logger:
+  group: h100_hardware_qat_v2_abc
+
+hydra:
+  run:
+    dir: ${oc.env:FIACCEL_TRAIN_ROOT,outputs}/runs/hwqat_v2_abc_4gpu_${now:%Y%m%d_%H%M%S}

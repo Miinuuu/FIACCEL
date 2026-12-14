@@ -1,0 +1,12 @@
+{
+  "format": "fiaccel-u200-image-v1",
+  "file": "FIACCEL.xclbin",
+  "bytes": 60837323,
+  "board": "AMD Alveo U200",
+  "platform": "xilinx_u200_gen3x16_xdma_2_202110_1",
+  "kernel": "FIACCEL:{FIACCEL_1}",
+  "kernel_clock_mhz": 300,
+  "toolchain": "Vivado / Vitis 2024.2",
+  "validation": "Physical Alveo U200 at 300.0 MHz: self-tests PASS; legacy and A+B+C weights verified with exact serial/pipelined parity; 1080p HW Flow 960x544 322.1 out fps, 4K HW Flow 960x544/256x256 78.6/88.0 out fps (0 over-budget frames).",
+  "purpose": "Prebuilt device image for XRT host execution"
+}
