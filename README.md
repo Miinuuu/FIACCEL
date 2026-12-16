@@ -7,6 +7,9 @@ Min Wu Jeong · Chae Eun Rhee | Inha University | IEEE TCAS-II, 2024
 
 [Paper](https://doi.org/10.1109/TCSII.2023.3329966) · [Architecture](docs/architecture.md) · [Training](docs/training.md) · [RTL guide](hardware/README.md) · [U200 host](hardware/u200/README.md)
 
+> [!NOTE]
+> **New:** Check out our follow-up work, **[FIACCEL-X](https://github.com/Miinuuu/FIACCEL-X)** — Zero-Spill 8-Bit Cross-Attention Accelerator for Real-Time 2K Video Frame Interpolation.
+
 INT8 frame interpolation with feature reuse, selective DRAM transfer,
 row-wise fusion, kernel decomposition, integer RMSNorm, per-channel INT16
 biases, and pixel-scale flow output mode.
