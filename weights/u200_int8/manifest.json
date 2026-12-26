@@ -1,0 +1,118 @@
+{
+  "depths": [
+    8,
+    16,
+    32,
+    64,
+    32,
+    16,
+    8
+  ],
+  "input": "signed RGB-128",
+  "output_activation": "HardTanh",
+  "output": "3 signed int16 channels, Q1.14",
+  "configuration": "48-bit: [47] shift, [46:43] layer, [42:11] address, [10:8] type, [7:0] data",
+  "layers": [
+    {
+      "id": 0,
+      "name": "enc.0",
+      "count": 216,
+      "shift": 9,
+      "bias_count": 8
+    },
+    {
+      "id": 1,
+      "name": "enc.2",
+      "count": 1152,
+      "shift": 5,
+      "bias_count": 16
+    },
+    {
+      "id": 2,
+      "name": "enc.4",
+      "count": 4608,
+      "shift": 5,
+      "bias_count": 32
+    },
+    {
+      "id": 3,
+      "name": "aspp1.0",
+      "count": 36864,
+      "shift": 8,
+      "bias_count": 64
+    },
+    {
+      "id": 4,
+      "name": "aspp2.0",
+      "count": 36864,
+      "shift": 8,
+      "bias_count": 64
+    },
+    {
+      "id": 5,
+      "name": "aspp3.0",
+      "count": 36864,
+      "shift": 7,
+      "bias_count": 64
+    },
+    {
+      "id": 6,
+      "name": "aspp4.0",
+      "count": 36864,
+      "shift": 7,
+      "bias_count": 64
+    },
+    {
+      "id": 7,
+      "name": "shrink.0",
+      "count": 16384,
+      "shift": 6,
+      "bias_count": 64
+    },
+    {
+      "id": 8,
+      "name": "dec.0",
+      "count": 18432,
+      "shift": 6,
+      "bias_count": 32
+    },
+    {
+      "id": 9,
+      "name": "dec.2",
+      "count": 4608,
+      "shift": 5,
+      "bias_count": 16
+    },
+    {
+      "id": 10,
+      "name": "dec.4",
+      "count": 1152,
+      "shift": 7,
+      "bias_count": 8
+    },
+    {
+      "id": 11,
+      "name": "output.0",
+      "count": 216,
+      "shift": 5,
+      "bias_count": 3
+    }
+  ],
+  "norm_layers": [
+    {
+      "id": 12,
+      "name": "enc_norm",
+      "count": 32
+    },
+    {
+      "id": 13,
+      "name": "shrink_norm",
+      "count": 64
+    }
+  ],
+  "pixel_flow_scale": 255,
+  "normalization": "integer_lut_rmsnorm(enc2=32ch,shrink=64ch)",
+  "ema": true,
+  "quantization": "INT8 weights; floor/right-shift; UINT8 hidden; Q1.14 head",
+  "synthesis": "integer Q8 coordinates and rounded RGB8 blending"
+}

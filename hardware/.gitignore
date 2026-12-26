@@ -1,0 +1,15 @@
+# Protected RTL, verification and checksum-approved device images.
+*.v
+*.vhd
+*.vhdl
+*.dcp
+*.edf
+*.edn
+*.bit
+*.xclbin
+!/u200/prebuilt/FIACCEL.xclbin
+*.lic
+*.rpt
+*.log
+*.jou
+*.pb
