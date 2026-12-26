@@ -1,0 +1,146 @@
+{
+  "depths": [
+    8,
+    16,
+    32,
+    64,
+    32,
+    16,
+    8
+  ],
+  "input": "signed RGB-128",
+  "output_activation": "HardTanh",
+  "output": "3 signed int16 channels, Q1.14",
+  "configuration": "48-bit: [47] shift, [46:43] layer, [42:11] address, [10:8] type, [7:0] data",
+  "layers": [
+    {
+      "id": 0,
+      "name": "enc.0",
+      "count": 216,
+      "shift": 9,
+      "file": "00_enc_0.hex",
+      "bias_count": 8,
+      "bias_file": "00_enc_0_bias.hex"
+    },
+    {
+      "id": 1,
+      "name": "enc.2",
+      "count": 1152,
+      "shift": 8,
+      "file": "01_enc_2.hex",
+      "bias_count": 16,
+      "bias_file": "01_enc_2_bias.hex"
+    },
+    {
+      "id": 2,
+      "name": "enc.4",
+      "count": 4608,
+      "shift": 6,
+      "file": "02_enc_4.hex",
+      "bias_count": 32,
+      "bias_file": "02_enc_4_bias.hex"
+    },
+    {
+      "id": 3,
+      "name": "aspp1.0",
+      "count": 36864,
+      "shift": 10,
+      "file": "03_aspp1_0.hex",
+      "bias_count": 64,
+      "bias_file": "03_aspp1_0_bias.hex"
+    },
+    {
+      "id": 4,
+      "name": "aspp2.0",
+      "count": 36864,
+      "shift": 9,
+      "file": "04_aspp2_0.hex",
+      "bias_count": 64,
+      "bias_file": "04_aspp2_0_bias.hex"
+    },
+    {
+      "id": 5,
+      "name": "aspp3.0",
+      "count": 36864,
+      "shift": 9,
+      "file": "05_aspp3_0.hex",
+      "bias_count": 64,
+      "bias_file": "05_aspp3_0_bias.hex"
+    },
+    {
+      "id": 6,
+      "name": "aspp4.0",
+      "count": 36864,
+      "shift": 8,
+      "file": "06_aspp4_0.hex",
+      "bias_count": 64,
+      "bias_file": "06_aspp4_0_bias.hex"
+    },
+    {
+      "id": 7,
+      "name": "shrink.0",
+      "count": 16384,
+      "shift": 7,
+      "file": "07_shrink_0.hex",
+      "bias_count": 64,
+      "bias_file": "07_shrink_0_bias.hex"
+    },
+    {
+      "id": 8,
+      "name": "dec.0",
+      "count": 18432,
+      "shift": 8,
+      "file": "08_dec_0.hex",
+      "bias_count": 32,
+      "bias_file": "08_dec_0_bias.hex"
+    },
+    {
+      "id": 9,
+      "name": "dec.2",
+      "count": 4608,
+      "shift": 7,
+      "file": "09_dec_2.hex",
+      "bias_count": 16,
+      "bias_file": "09_dec_2_bias.hex"
+    },
+    {
+      "id": 10,
+      "name": "dec.4",
+      "count": 1152,
+      "shift": 9,
+      "file": "10_dec_4.hex",
+      "bias_count": 8,
+      "bias_file": "10_dec_4_bias.hex"
+    },
+    {
+      "id": 11,
+      "name": "output.0",
+      "count": 216,
+      "shift": 5,
+      "file": "11_output_0.hex",
+      "bias_count": 3,
+      "bias_file": "11_output_0_bias.hex"
+    }
+  ],
+  "norm_layers": [
+    {
+      "id": 12,
+      "name": "enc_norm",
+      "count": 32,
+      "file": "12_enc_norm.hex"
+    },
+    {
+      "id": 13,
+      "name": "shrink_norm",
+      "count": 64,
+      "file": "13_shrink_norm.hex"
+    }
+  ],
+  "pixel_flow_scale": 255,
+  "normalization": "integer_lut_rmsnorm(enc2=32ch,shrink=64ch)",
+  "ema": true,
+  "step": 17160,
+  "epoch": 30,
+  "quantization": "INT8 weights; floor/right-shift; UINT8 hidden; Q1.14 head",
+  "synthesis": "integer Q8 coordinates and rounded RGB8 blending"
+}

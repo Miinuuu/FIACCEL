@@ -1,0 +1,11 @@
+{
+  "format": "IEEE 1735-2014 V2",
+  "tool": "Vivado 2024.2",
+  "permissions": "simulation-only; probing, schematic visibility, modification, netlist export, configuration visibility, and bitstream generation disabled",
+  "obfuscation": "concatenated single encrypted unit; comments removed; internal module names obfuscated",
+  "debug_interface": "FIACCEL_SIM_DEBUG: encoder coordinates, flow, valid/ready, command cycles and state; encrypted internal scopes remain hidden in XSim",
+  "top_module": "FIACCEL",
+  "source_count": 31,
+  "module_count": 31,
+  "encrypted_file_count": 1
+}
